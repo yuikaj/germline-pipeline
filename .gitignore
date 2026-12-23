@@ -1,7 +1,7 @@
 notes/
 /data/
 work/
-results/tmp/
+/results/
 .nextflow*
 .nf-test*
 .DS_Store
