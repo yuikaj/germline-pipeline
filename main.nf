@@ -1,4 +1,6 @@
 include { CHECK_READS          } from './modules/check_reads'
+include { READS_TO_UBAM        } from './modules/reads_to_ubam'
+include { SUBSAMPLE            } from './modules/subsample'
 include { PREPARE_REFERENCE    } from './modules/prepare_reference'
 include { RTG_FORMAT           } from './modules/rtg_format'
 include { BWA_INDEX            } from './modules/bwa_index'
@@ -64,6 +66,29 @@ def checkParams() {
     }
 }
 
+// '5,10,20' -> [5, 10, 20]
+def readNumbers(String name) {
+    def cells = params[name].toString().tokenize(',').collect { cell -> cell.trim() }
+    if (!cells || cells.any { cell -> !(cell ==~ /[1-9][0-9]*/) }) {
+        error "--${name} must be positive whole numbers separated by commas, not '${params[name]}'"
+    }
+    return cells.collect { cell -> cell as Integer }.toUnique()
+}
+
+// One entry per depth and seed: [depth, seed, fraction of read pairs to keep]
+def subsamplePlan() {
+    if (!params.source_depth || !params.seeds) {
+        error "--depths also needs --seeds and --source_depth"
+    }
+    def source = params.source_depth as BigDecimal
+    return [readNumbers('depths'), readNumbers('seeds')].combinations().collect { depth, seed ->
+        if (depth >= source) {
+            error "--depths ${depth} is not below --source_depth ${source}"
+        }
+        tuple(depth, seed, String.format('%.6f', depth / source))
+    }
+}
+
 workflow {
     main:
     checkParams()
@@ -72,6 +97,16 @@ workflow {
 
     // Inputs and reference
     CHECK_READS(ch_reads)
+    if (params.depths) {
+        READS_TO_UBAM(ch_reads)
+        ch_subsamples = READS_TO_UBAM.out.bam
+            .combine(channel.fromList(subsamplePlan()))
+            .map { meta, ubam, depth, seed, fraction ->
+                tuple([id: "${meta.id}_${depth}x_s${seed}".toString(), depth: depth, seed: seed], ubam, fraction)
+            }
+        SUBSAMPLE(ch_subsamples)
+        ch_reads = SUBSAMPLE.out.reads
+    }
     FASTQC(ch_reads)
     PREPARE_REFERENCE(fasta)
     RTG_FORMAT(fasta)
