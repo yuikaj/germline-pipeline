@@ -20,5 +20,15 @@ process GATK_HAPLOTYPECALLER {
     tuple val(meta), path("${meta.id}.gatk.vcf.gz"), path("${meta.id}.gatk.vcf.gz.tbi"), emit: vcf
 
     script:
-    error "GATK_HAPLOTYPECALLER is not implemented yet: see modules/gatk_haplotypecaller.nf"
+    // Leave a quarter of the memory for native code outside the Java heap.
+    def heap = (task.memory.toMega() * 0.75) as int
+    """
+    gatk --java-options '-Xmx${heap}m' HaplotypeCaller \\
+        --reference ${fasta} \\
+        --input ${bam} \\
+        --intervals '${region}' \\
+        --native-pair-hmm-threads ${task.cpus} \\
+        --tmp-dir . \\
+        --output ${meta.id}.gatk.vcf.gz
+    """
 }

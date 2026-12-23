@@ -8,6 +8,7 @@ include { BWA_MEM              } from './modules/bwa_mem'
 include { SORT_MARKDUP         } from './modules/sort_markdup'
 include { MOSDEPTH             } from './modules/mosdepth'
 include { GATK_HAPLOTYPECALLER } from './modules/gatk_haplotypecaller'
+include { BCFTOOLS_CALL        } from './modules/bcftools_call'
 include { VCFEVAL              } from './modules/vcfeval'
 include { SUMMARIZE_EVAL       } from './modules/summarize_eval'
 include { MULTIQC              } from './modules/multiqc'
@@ -57,9 +58,9 @@ def checkParams() {
     if (!(params.arch in ['arm64', 'amd64'])) {
         error "--arch must be arm64 or amd64, not '${params.arch}'"
     }
-    def unknown = params.callers.tokenize(',') - ['gatk']
+    def unknown = params.callers.tokenize(',') - ['gatk', 'bcftools']
     if (unknown || !params.callers) {
-        error "--callers accepts: gatk. Got '${params.callers}'"
+        error "--callers accepts gatk and bcftools, separated by a comma. Got '${params.callers}'"
     }
 }
 
@@ -95,8 +96,20 @@ workflow {
     MOSDEPTH(SORT_MARKDUP.out.bam, params.region)
 
     // Variant calling
-    GATK_HAPLOTYPECALLER(SORT_MARKDUP.out.bam, ch_reference, params.region)
-    ch_calls = GATK_HAPLOTYPECALLER.out.vcf.map { meta, vcf, tbi -> tuple(meta + [caller: 'gatk'], vcf, tbi) }
+    def callers = params.callers.tokenize(',')
+    ch_calls = channel.empty()
+    if ('gatk' in callers) {
+        GATK_HAPLOTYPECALLER(SORT_MARKDUP.out.bam, ch_reference, params.region)
+        ch_calls = ch_calls.mix(
+            GATK_HAPLOTYPECALLER.out.vcf.map { meta, vcf, tbi -> tuple(meta + [caller: 'gatk'], vcf, tbi) }
+        )
+    }
+    if ('bcftools' in callers) {
+        BCFTOOLS_CALL(SORT_MARKDUP.out.bam, ch_reference, params.region)
+        ch_calls = ch_calls.mix(
+            BCFTOOLS_CALL.out.vcf.map { meta, vcf, tbi -> tuple(meta + [caller: 'bcftools'], vcf, tbi) }
+        )
+    }
 
     // Comparison with the truth set
     VCFEVAL(ch_calls, PREPARE_TRUTH.out.truth, RTG_FORMAT.out.sdf, params.region)

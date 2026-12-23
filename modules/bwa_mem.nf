@@ -23,5 +23,12 @@ process BWA_MEM {
     tuple val(meta), path("${meta.id}.unsorted.bam"), emit: bam
 
     script:
-    error "BWA_MEM is not implemented yet: see modules/bwa_mem.nf"
+    // bwa expands the literal \t in the read group. LB is the sample name because the
+    // input files do not say which library a read came from.
+    def readGroup = "@RG\\tID:${meta.id}\\tSM:${meta.id}\\tLB:${meta.id}\\tPL:ILLUMINA"
+    // -K fixes the batch size, so the result does not depend on the number of threads.
+    """
+    bwa mem -t ${task.cpus} -K 100000000 -R '${readGroup}' ${index}/${fasta.name} ${r1} ${r2} \\
+        | samtools view -b -o ${meta.id}.unsorted.bam -
+    """
 }
