@@ -15,4 +15,4 @@ bcftools	arm64	community.wave.seqera.io/library/bcftools:1.25--28f1a7f100c1f231	
 bcftools	amd64	community.wave.seqera.io/library/bcftools:1.25--642ca8fc61ec2de8	sha256:c7f7c2b6b00e38a4385c0803feb6b7dc78874475068dba8edc83a71a0d93554e
 multiqc	arm64	community.wave.seqera.io/library/multiqc:1.35--6af295f01b9d77f1	sha256:fda676c4508c9a1b819bb6001577182fc752aec43534d942528beb19f82d6a66
 multiqc	amd64	community.wave.seqera.io/library/multiqc:1.35--c5313f6c74976ae9	sha256:0f2be02906b30f479534d5903e377e17f1c8a30a977a267c2b575c46c006292f
-hap.py	amd64	quay.io/biocontainers/hap.py:0.3.15--py27hcb73b3d_0	sha256:d63b963a6cb01b4830393b22369e7b91d298e4156dde353739e74e4cfa4f96d0
+hap.py	amd64	jmcdani20/hap.py:v0.3.12	sha256:0812d37e7210011e407914deb3da2094ec8258077b21d3211e694e5ca303b489
