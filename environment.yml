@@ -1,0 +1,11 @@
+# Host tools for running and testing the pipeline.
+# Bioinformatics tools run in containers and are not listed here.
+name: germline
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - openjdk=21
+  - nextflow=26.10.9
+  - nf-test=0.9.5

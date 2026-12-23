@@ -1,0 +1,7 @@
+notes/
+data/
+work/
+results/tmp/
+.nextflow*
+.nf-test*
+.DS_Store
