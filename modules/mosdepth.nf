@@ -7,7 +7,8 @@ process MOSDEPTH {
     val region
 
     output:
-    path "${meta.id}.mosdepth.*.txt", emit: summary
+    path "${meta.id}.mosdepth.*.txt", emit: files
+    tuple val(meta), path("${meta.id}.mosdepth.summary.txt"), emit: summary
 
     script:
     def contig = region.replaceFirst(/:\d+-\d+$/, '')

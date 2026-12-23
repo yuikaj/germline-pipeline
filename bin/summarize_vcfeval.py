@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Turn rtg vcfeval output directories into one table of unfiltered metrics.
+"""Turn rtg vcfeval output directories into one table of metrics.
 
-Each directory is named <sample>.<caller> and was written with --output-mode annotate.
+Each directory is named <sample>.<caller>.<unfiltered|filtered> and was written with --output-mode annotate.
 Records are counted from the annotated VCF files. The per-type ROC files are not used
 for this: they rescale the number of truth variants to the caller's representation, so
 the denominator of recall would differ between callers.
@@ -12,11 +12,11 @@ from collections import Counter
 from pathlib import Path
 
 HEADER = """\
-# id: 'vcfeval_unfiltered'
+# id: 'vcfeval'
 # section_name: 'Comparison with the truth set'
-# description: 'Unfiltered calls inside the benchmark regions, compared by rtg vcfeval.'
+# description: 'Calls inside the benchmark regions, compared by rtg vcfeval.'
 # plot_type: 'table'"""
-COLUMNS = ["Sample", "caller", "type", "truth_total", "tp_truth", "fn", "tp_call", "fp",
+COLUMNS = ["Sample", "caller", "set", "type", "truth_total", "tp_truth", "fn", "tp_call", "fp",
            "precision", "recall", "f1"]
 # A right allele with a wrong genotype (_CA) is an error.
 TRUTH_STATUS = {"TP": "tp", "FN": "fn", "FN_CA": "fn"}
@@ -54,7 +54,7 @@ def ratio(numerator, denominator):
 
 
 def summarize(directory):
-    sample, caller = directory.name.rsplit(".", 1)
+    sample, caller, call_set = directory.name.rsplit(".", 2)
     truth = count_records(directory / "baseline.vcf.gz", "BASE", TRUTH_STATUS)
     calls = count_records(directory / "calls.vcf.gz", "CALL", CALL_STATUS)
     found = {kind for kind, _ in [*truth, *calls]}
@@ -66,7 +66,7 @@ def summarize(directory):
         f1 = None
         if precision is not None and recall is not None:
             f1 = ratio(2 * precision * recall, precision + recall) or 0.0
-        yield [f"{sample}.{caller}.{kind}", caller, kind, tp_truth + fn, tp_truth, fn, tp_call, fp,
+        yield [f"{sample}.{caller}.{call_set}.{kind}", caller, call_set, kind, tp_truth + fn, tp_truth, fn, tp_call, fp,
                *("NA" if v is None else f"{v:.6f}" for v in (precision, recall, f1))]
 
 

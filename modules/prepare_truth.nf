@@ -23,7 +23,9 @@ process PREPARE_TRUTH {
     awk -v c="\$contig" 'NR == FNR { if (\$1 == c) len = \$2; next } \$3 > len { exit 1 }' ${fai} truth.bed || {
         echo "ERROR: truth BED extends past the end of \$contig in ${fasta.name}" >&2; exit 1; }
 
-    bcftools view -t '${region}' ${vcf} -Oz -o truth.vcf.gz -W=tbi
+    # Truth records with a FILTER value are assembly gaps or problems. Drop them here, because
+    # vcfeval would otherwise use them only when it is told to ignore FILTER in the calls.
+    bcftools view -f .,PASS -t '${region}' ${vcf} -Oz -o truth.vcf.gz -W=tbi
     [ "\$(bcftools index -n truth.vcf.gz)" -gt 0 ] || {
         echo "ERROR: truth VCF has no variants in ${region}" >&2; exit 1; }
     # Stops at the first record whose REF allele differs from the reference sequence.

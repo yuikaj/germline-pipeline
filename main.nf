@@ -11,6 +11,7 @@ include { SORT_MARKDUP         } from './modules/sort_markdup'
 include { MOSDEPTH             } from './modules/mosdepth'
 include { GATK_HAPLOTYPECALLER } from './modules/gatk_haplotypecaller'
 include { BCFTOOLS_CALL        } from './modules/bcftools_call'
+include { FILTER_CALLS         } from './modules/filter_calls'
 include { VCFEVAL              } from './modules/vcfeval'
 include { SUMMARIZE_EVAL       } from './modules/summarize_eval'
 include { MULTIQC              } from './modules/multiqc'
@@ -146,19 +147,29 @@ workflow {
         )
     }
 
-    // Comparison with the truth set
-    VCFEVAL(ch_calls, PREPARE_TRUTH.out.truth, RTG_FORMAT.out.sdf, params.region)
+    ch_depth = MOSDEPTH.out.summary.map { meta, summary -> tuple(meta.id, summary) }
+    ch_to_filter = ch_calls
+        .map { meta, vcf, tbi -> tuple(meta.id, meta, vcf, tbi) }
+        .combine(ch_depth, by: 0)
+        .map { _id, meta, vcf, tbi, summary -> tuple(meta, vcf, tbi, summary) }
+    FILTER_CALLS(ch_to_filter, params.region)
+
+    // Comparison with the truth set, with and without the filters
+    ch_eval = FILTER_CALLS.out.vcf
+        .combine(channel.of('unfiltered', 'filtered'))
+        .map { meta, vcf, tbi, set -> tuple(meta + [set: set], vcf, tbi) }
+    VCFEVAL(ch_eval, PREPARE_TRUTH.out.truth, RTG_FORMAT.out.sdf, params.region)
     SUMMARIZE_EVAL(VCFEVAL.out.roc.map { _meta, dir -> dir }.collect())
 
     ch_qc = FASTQC.out.zip
-        .mix(SORT_MARKDUP.out.stats, MOSDEPTH.out.summary, SUMMARIZE_EVAL.out.tsv)
+        .mix(SORT_MARKDUP.out.stats, MOSDEPTH.out.files, SUMMARIZE_EVAL.out.tsv)
         .collect()
     MULTIQC(ch_qc)
 
     publish:
     bam     = SORT_MARKDUP.out.bam
-    vcf     = ch_calls
-    depth   = MOSDEPTH.out.summary
+    vcf     = FILTER_CALLS.out.vcf
+    depth   = MOSDEPTH.out.files
     eval    = VCFEVAL.out.roc
     metrics = SUMMARIZE_EVAL.out.tsv
     multiqc = MULTIQC.out.html
