@@ -1,0 +1,37 @@
+nextflow_process {
+
+    name "VCFEVAL"
+    script "modules/vcfeval.nf"
+    process "VCFEVAL"
+    tag "errors"
+
+    setup {
+        run("RTG_FORMAT") {
+            script "modules/rtg_format.nf"
+            process {
+                """
+                input[0] = file("$projectDir/tests/data/reference.fa")
+                """
+            }
+        }
+    }
+
+    test("Stops on: calls from another sample") {
+        when {
+            process {
+                """
+                calls = file("$projectDir/tests/fixtures/other_sample.vcf.gz")
+                index = file("$projectDir/tests/data/truth.bed")
+                input[0] = [[id: 'HG002', caller: 'gatk', set: 'filtered'], calls, index]
+                input[1] = [file("$projectDir/tests/data/truth.vcf"), file("$projectDir/tests/fixtures/too_long.bed"), file("$projectDir/tests/fixtures/other_contig.bed")]
+                input[2] = RTG_FORMAT.out.sdf
+                input[3] = 'chr20_mini'
+                """
+            }
+        }
+        then {
+            assert process.failed
+            assert process.stdout.toString().contains("expected sample HG002, found 'OTHER'")
+        }
+    }
+}

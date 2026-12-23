@@ -1,0 +1,5 @@
+@HD	VN:1.6	SO:unsorted
+@SQ	SN:chr20_mini	LN:200000
+@RG	ID:x	SM:OTHER
+r1	77	*	0	0	*	*	0	0	ACGT	IIII	RG:Z:x
+r1	141	*	0	0	*	*	0	0	ACGT	IIII	RG:Z:x

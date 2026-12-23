@@ -1,0 +1,44 @@
+nextflow_process {
+
+    name "PREPARE_TRUTH"
+    script "modules/prepare_truth.nf"
+    process "PREPARE_TRUTH"
+    tag "errors"
+
+    setup {
+        run("PREPARE_REFERENCE") {
+            script "modules/prepare_reference.nf"
+            process {
+                """
+                input[0] = file("$projectDir/tests/data/reference.fa")
+                """
+            }
+        }
+    }
+
+    // [test name, VCF, BED, region, error message]
+    [
+        ['region not in the reference',     'data/truth.vcf',               'data/truth.bed',           'chr21',      'region chr21 is not in reference'],
+        ['BED for another reference',       'data/truth.vcf',               'fixtures/other_contig.bed', 'chr20_mini', 'truth BED has no intervals on chr20_mini'],
+        ['BED longer than the contig',      'data/truth.vcf',               'fixtures/too_long.bed',    'chr20_mini', 'truth BED extends past the end of chr20_mini'],
+        ['REF allele differs',              'fixtures/wrong_ref_allele.vcf', 'data/truth.bed',          'chr20_mini', 'truth VCF does not match reference'],
+        ['no truth variants in the region', 'data/truth.vcf',               'data/truth.bed',           'chr20_mini:1-2', 'truth VCF has no variants in chr20_mini:1-2'],
+    ].each { title, vcf, bed, region, message ->
+        test("Stops on: ${title}") {
+            when {
+                process {
+                    """
+                    input[0] = file("$projectDir/tests/${vcf}")
+                    input[1] = file("$projectDir/tests/${bed}")
+                    input[2] = PREPARE_REFERENCE.out.reference
+                    input[3] = '${region}'
+                    """
+                }
+            }
+            then {
+                assert process.failed
+                assert process.stdout.toString().contains(message)
+            }
+        }
+    }
+}

@@ -1,0 +1,44 @@
+nextflow_pipeline {
+
+    name "Parameter and samplesheet errors"
+    script "main.nf"
+    tag "errors"
+
+    // [test name, parameters, text that the error message must contain]
+    [
+        ['no region',              [region: null],                  'Missing required parameters: --region'],
+        ['unknown caller',         [callers: 'gatk,other'],         '--callers accepts gatk and bcftools'],
+        ['unknown CPU type',       [arch: 'x86'],                   '--arch must be arm64 or amd64'],
+        ['depths without seeds',   [depths: '10', source_depth: 30], '--depths also needs --seeds and --source_depth'],
+        ['depth above the source', [depths: '40', seeds: '2', source_depth: 30], '--depths 40 is not below --source_depth 30'],
+        ['depth is not a number',  [depths: 'ten', seeds: '2', source_depth: 30], '--depths must be positive whole numbers'],
+        ['no samples',             [sheet: 'no_samples'],           'Samplesheet has no samples'],
+        ['wrong header',           [sheet: 'bad_header'],           'Samplesheet must start with the header'],
+        ['duplicate sample',       [sheet: 'duplicate'],            'Samplesheet has duplicate sample names'],
+        ['missing FASTQ file',     [sheet: 'missing_file'],         'none.fastq.gz'],
+        ['same file twice',        [sheet: 'same_file'],            'fastq_1 and fastq_2 are the same file'],
+        ['unsafe sample name',     [sheet: 'bad_name'],             "invalid sample name '../A'"],
+        ['missing column',         [sheet: 'two_columns'],          'expected 3 columns, found 2'],
+    ].each { title, values, message ->
+        test("Stops on: ${title}") {
+            when {
+                params {
+                    outdir = "$outputDir"
+                    values.each { key, value ->
+                        if (key == 'sheet') {
+                            input = "$projectDir/tests/fixtures/${value}.csv"
+                        }
+                        else {
+                            setProperty(key, value)
+                        }
+                    }
+                }
+            }
+            then {
+                assert workflow.failed
+                assert workflow.stdout.toString().contains(message) || workflow.stderr.toString().contains(message)
+                assert workflow.trace.tasks().size() == 0
+            }
+        }
+    }
+}

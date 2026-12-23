@@ -1,0 +1,36 @@
+nextflow_process {
+
+    name "FILTER_CALLS"
+    script "modules/filter_calls.nf"
+    process "FILTER_CALLS"
+
+    // The ID column of each fixture record holds the FILTER value it must get,
+    // with a comma in place of the semicolon.
+    ['gatk', 'bcftools'].each { caller ->
+        test("Applies every ${caller} rule") {
+            when {
+                process {
+                    """
+                    input[0] = [
+                        [id: 'HG002', caller: '${caller}'],
+                        file("$projectDir/tests/fixtures/filters.${caller}.vcf"),
+                        file("$projectDir/tests/data/truth.bed"),
+                        file("$projectDir/tests/fixtures/depth.mosdepth.summary.txt")
+                    ]
+                    input[1] = 'chr20_mini'
+                    """
+                }
+            }
+            then {
+                assert process.success
+                def records = path(process.out.vcf[0][1]).linesGzip.findAll { line -> !line.startsWith('#') }
+                def input = path("$projectDir/tests/fixtures/filters.${caller}.vcf").readLines().findAll { line -> !line.startsWith('#') }
+                assert records.size() == input.size()
+                records.each { line ->
+                    def f = line.split('\t')
+                    assert [f[1], f[6]] == [f[1], f[2].replace(',', ';')]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,42 @@
+nextflow_process {
+
+    name "CHECK_READS"
+    script "modules/check_reads.nf"
+    process "CHECK_READS"
+    tag "errors"
+
+    test("Accepts matching pairs") {
+        when {
+            process {
+                """
+                input[0] = [[id: 'S'], file("$projectDir/tests/fixtures/pairs_R1.fastq.gz"), file("$projectDir/tests/fixtures/pairs_R2.fastq.gz")]
+                """
+            }
+        }
+        then {
+            assert process.success
+            assert path(process.out.pairs[0][1]).text.trim() == '200'
+        }
+    }
+
+    [
+        ['empty files',        'empty',        'empty',      'FASTQ files contain no reads'],
+        ['fewer reads in R2',  'pairs_R1',     'short_R2',   'read pair 151 differs'],
+        ['reads out of order', 'pairs_R1',     'swapped_R2', 'read pair 5 differs'],
+        ['truncated gzip',     'truncated_R1', 'pairs_R2',   'unexpected end of file'],
+    ].each { title, r1, r2, message ->
+        test("Stops on: ${title}") {
+            when {
+                process {
+                    """
+                    input[0] = [[id: 'S'], file("$projectDir/tests/fixtures/${r1}.fastq.gz"), file("$projectDir/tests/fixtures/${r2}.fastq.gz")]
+                    """
+                }
+            }
+            then {
+                assert process.failed
+                assert process.stdout.toString().contains(message)
+            }
+        }
+    }
+}

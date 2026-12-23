@@ -1,0 +1,53 @@
+nextflow_process {
+
+    name "SUBSAMPLE"
+    script "modules/subsample.nf"
+    process "SUBSAMPLE"
+
+    setup {
+        run("READS_TO_UBAM") {
+            script "modules/reads_to_ubam.nf"
+            process {
+                """
+                input[0] = [[id: 'S'], file("$projectDir/tests/data/reads_R1.fastq.gz"), file("$projectDir/tests/data/reads_R2.fastq.gz")]
+                """
+            }
+        }
+    }
+
+    test("Keeps whole pairs at the requested fraction") {
+        when {
+            process {
+                """
+                input[0] = READS_TO_UBAM.out.bam.map { meta, bam -> [[id: 'S_s2', seed: 2], bam, '0.250000'] }
+                """
+            }
+        }
+        then {
+            assert process.success
+            def names = [1, 2].collect { mate ->
+                path(process.out.reads[0][mate]).linesGzip.withIndex()
+                    .findAll { line, i -> i % 4 == 0 }
+                    .collect { line, i -> line }
+            }
+            assert names[0] == names[1]
+            assert Math.abs(names[0].size() - 21628 * 0.25) < 400
+        }
+    }
+
+    // The test reads were made with seed 1, so seed 1 would keep all of them.
+    test("Stops when the reads were already subsampled with this seed") {
+        tag "errors"
+        when {
+            process {
+                """
+                input[0] = READS_TO_UBAM.out.bam.map { meta, bam -> [[id: 'S_s1', seed: 1], bam, '0.250000'] }
+                """
+            }
+        }
+        then {
+            assert process.failed
+            assert process.stdout.toString().contains('already subsampled with seed 1')
+        }
+    }
+}

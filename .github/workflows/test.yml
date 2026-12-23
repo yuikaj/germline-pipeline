@@ -1,0 +1,59 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Nextflow and nf-test
+        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          environment-file: environment.yml
+
+      - name: Check test data
+        run: sha256sum --check SHA256SUMS
+        working-directory: tests/data
+
+      - name: Check that the container settings match the container list
+        run: diff <(scripts/render_containers.sh) conf/containers.config
+
+      - name: Lint the workflow
+        run: nextflow lint .
+
+      - name: Test the summary script
+        run: python3 -m unittest discover -s tests
+
+      # Compares calls and metrics with tests/expected and checks every error message
+      - name: Run the pipeline tests
+        run: nf-test test
+
+      - name: Keep logs of a failed run
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nf-test-logs
+          path: |
+            .nf-test/tests/*/meta/*.log
+            .nf-test/tests/*/meta/*.out
+            .nf-test/tests/*/meta/*.err
+          include-hidden-files: true
+          retention-days: 7

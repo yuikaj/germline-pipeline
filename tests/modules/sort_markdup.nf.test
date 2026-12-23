@@ -1,0 +1,39 @@
+nextflow_process {
+
+    name "SORT_MARKDUP"
+    script "modules/sort_markdup.nf"
+    process "SORT_MARKDUP"
+    tag "errors"
+
+    setup {
+        run("PREPARE_REFERENCE") {
+            script "modules/prepare_reference.nf"
+            process {
+                """
+                input[0] = file("$projectDir/tests/data/reference.fa")
+                """
+            }
+        }
+    }
+
+    [
+        ['another sample name', 'other_sample',    'read groups are missing or do not have SM:HG002'],
+        ['no read group',       'no_read_group',   'read groups are missing or do not have SM:HG002'],
+        ['another reference',   'other_reference', 'BAM contigs differ from reference.fa'],
+    ].each { title, sam, message ->
+        test("Stops on: ${title}") {
+            when {
+                process {
+                    """
+                    input[0] = [[id: 'HG002'], file("$projectDir/tests/fixtures/${sam}.sam")]
+                    input[1] = PREPARE_REFERENCE.out.reference
+                    """
+                }
+            }
+            then {
+                assert process.failed
+                assert process.stdout.toString().contains(message)
+            }
+        }
+    }
+}

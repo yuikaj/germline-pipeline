@@ -1,0 +1,5 @@
+##fileformat=VCFv4.2
+##contig=<ID=chr20_mini,length=200000>
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	HG002
+chr20_mini	326	.	A	G	.	PASS	.	GT	1|0

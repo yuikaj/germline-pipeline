@@ -1,0 +1,17 @@
+##fileformat=VCFv4.2
+##contig=<ID=chr20_mini,length=200000>
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##INFO=<ID=QD,Number=1,Type=Float,Description="QD">
+##INFO=<ID=SOR,Number=1,Type=Float,Description="SOR">
+##INFO=<ID=FS,Number=1,Type=Float,Description="FS">
+##INFO=<ID=MQ,Number=1,Type=Float,Description="MQ">
+##INFO=<ID=MQRankSum,Number=1,Type=Float,Description="MQRankSum">
+##INFO=<ID=ReadPosRankSum,Number=1,Type=Float,Description="ReadPosRankSum">
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	HG002
+chr20_mini	100	PASS	A	G	100	.	QD=20;SOR=1;FS=0;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	200	QUAL20	A	G	19.9	.	QD=20;SOR=1;FS=0;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	300	PASS	A	G	20	.	QD=20;SOR=1;FS=0;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	400	PASS	A	G	100	.	QD=20;SOR=1;FS=0;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=60	GT	0/1
+chr20_mini	500	DP2x	A	G	100	.	QD=20;SOR=1;FS=0;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=61	GT	0/1
+chr20_mini	600	QUAL20,DP2x	A	AT	5	.	QD=20;SOR=1;FS=0;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=99	GT	0/1

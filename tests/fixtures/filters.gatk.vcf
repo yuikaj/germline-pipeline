@@ -1,0 +1,31 @@
+##fileformat=VCFv4.2
+##contig=<ID=chr20_mini,length=200000>
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##INFO=<ID=QD,Number=1,Type=Float,Description="QD">
+##INFO=<ID=SOR,Number=1,Type=Float,Description="SOR">
+##INFO=<ID=FS,Number=1,Type=Float,Description="FS">
+##INFO=<ID=MQ,Number=1,Type=Float,Description="MQ">
+##INFO=<ID=MQRankSum,Number=1,Type=Float,Description="MQRankSum">
+##INFO=<ID=ReadPosRankSum,Number=1,Type=Float,Description="ReadPosRankSum">
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	HG002
+chr20_mini	100	PASS	A	G	100	.	QD=20;SOR=1;FS=0;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	200	QD2	A	G	100	.	QD=1.9;SOR=1;FS=0;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	300	PASS	A	G	100	.	QD=2;SOR=1;FS=0;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	400	QUAL30	A	G	29.9	.	QD=20;SOR=1;FS=0;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	500	SOR3	A	G	100	.	QD=20;SOR=3.1;FS=0;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	600	FS60	A	G	100	.	QD=20;SOR=1;FS=60.1;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	700	MQ40	A	G	100	.	QD=20;SOR=1;FS=0;MQ=39.9;MQRankSum=0;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	800	MQRankSum-12.5	A	G	100	.	QD=20;SOR=1;FS=0;MQ=60;MQRankSum=-12.6;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	900	ReadPosRankSum-8	A	G	100	.	QD=20;SOR=1;FS=0;MQ=60;MQRankSum=0;ReadPosRankSum=-8.1;DP=30	GT	0/1
+chr20_mini	1000	QD2,FS60	A	G	100	.	QD=1;SOR=1;FS=61;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	1100	PASS	A	G	100	.	QD=20;SOR=1;FS=0;MQ=60;DP=30	GT	0/1
+chr20_mini	1200	PASS	A	AT	100	.	QD=20;SOR=9;FS=199;MQ=10;MQRankSum=-20;ReadPosRankSum=-19;DP=30	GT	0/1
+chr20_mini	1300	FS200	A	AT	100	.	QD=20;SOR=1;FS=201;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	1400	ReadPosRankSum-20	A	AT	100	.	QD=20;SOR=1;FS=0;MQ=60;MQRankSum=0;ReadPosRankSum=-20.1;DP=30	GT	0/1
+chr20_mini	1500	QD2	A	AT	100	.	QD=1;SOR=1;FS=0;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	1600	QUAL30	A	AT	10	.	QD=20;SOR=1;FS=0;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	1700	PASS	A	G,AT	100	.	QD=20;SOR=9;FS=100;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	1800	FS200	A	G,AT	100	.	QD=20;SOR=1;FS=201;MQ=60;MQRankSum=0;ReadPosRankSum=0;DP=30	GT	0/1
+chr20_mini	1900	PASS	A	G	30	.	QD=2;SOR=3;FS=60;MQ=40;MQRankSum=-12.5;ReadPosRankSum=-8;DP=30	GT	0/1
+chr20_mini	2000	PASS	A	AT	30	.	QD=2;SOR=1;FS=200;MQ=60;MQRankSum=0;ReadPosRankSum=-20;DP=30	GT	0/1
