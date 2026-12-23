@@ -135,4 +135,13 @@ not show which caller is faster on a server.
 
 ## Changes after this plan was committed
 
-None.
+### 2026-12-23: details of the stratified counts
+
+Added after the depth experiment had finished and part of its overall results had been seen, but
+before any count per stratum was made. The plan did not define these points:
+
+- A record belongs to a stratum if any base of its REF allele overlaps it, and to the complement
+  otherwise. The complement is computed this way instead of being read from the GIAB "notin" files,
+  so that a stratum and its complement always add up to the total.
+- "The region that degrades first" is chosen among the four named strata, separately for each
+  caller, variant type and filter setting. Complements are shown for comparison only.
