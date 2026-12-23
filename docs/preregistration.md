@@ -145,3 +145,14 @@ before any count per stratum was made. The plan did not define these points:
   so that a stratum and its complement always add up to the total.
 - "The region that degrades first" is chosen among the four named strata, separately for each
   caller, variant type and filter setting. Complements are shown for comparison only.
+
+### 2026-12-23: calls whose REF alleles overlap
+
+Added after all results had been seen. The hap.py check showed that the pipeline counts some
+correct calls as errors. By default vcfeval does not accept calls whose REF alleles overlap, even
+if the shared bases do not change. bcftools writes an indel in a repeat with the whole repeat in
+REF, so a correct call next to it can be rejected. GATK calls are affected too. hap.py runs
+vcfeval with `--ref-overlap`, which accepts them.
+
+The primary results still use the settings of the original plan. All comparisons were repeated
+with `--ref-overlap` for both truth sets, and any conclusion that changes is reported.
