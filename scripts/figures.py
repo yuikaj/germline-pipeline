@@ -201,7 +201,7 @@ def compute(minutes, cpu_minutes, accuracy, depths):
             panel.series(points, COLOR[caller])
             for depth, (x, y) in zip(depths, points) if kind == "indel" else []:
                 if (caller, depth) == ("gatk", 20):
-                    fig.text(panel.x(x) + 6, panel.y(y) + 22, "GATK, 20x", 11, MUTED)
+                    fig.text(panel.x(x) - 6, panel.y(y) - 9, "GATK, 20x", 11, MUTED, "end")
                 if (caller, depth) == ("bcftools", 50):
                     fig.text(panel.x(x) + 6, panel.y(y) + 22, "bcftools, 50x", 11, MUTED)
     return fig.svg()
