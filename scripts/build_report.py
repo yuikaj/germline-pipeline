@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from datetime import datetime
 from functools import cached_property
 from pathlib import Path
 
@@ -21,7 +22,7 @@ import figures  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "docs/results"
 TRUTHS = ["v5.0q", "v4.2.1", "v5.0q.ref_overlap", "v4.2.1.ref_overlap"]
-DOCUMENTS = {"README.md": "README.md", "FINDINGS.md": "docs/FINDINGS.md"}
+DOCUMENTS = {"README.md": "README.md", "FINDINGS.md": "docs/FINDINGS.md", "aws.md": "docs/aws.md"}
 STEPS = {"alignment": ["BWA_MEM", "SORT_MARKDUP"], "gatk": ["GATK_HAPLOTYPECALLER"], "bcftools": ["BCFTOOLS_CALL"]}
 WORDS = {"gatk": "GATK", "bcftools": "bcftools", "unclear": "unclear", "snp": "SNP", "indel": "indel",
          "tandem_repeat_homopolymer": "tandem repeats and homopolymers", "low_mappability": "low mappability",
@@ -215,6 +216,51 @@ class Report:
         return table(["Caller", "Error", "Position on chr20", "What the reads show"],
                      [[WORDS[r["caller"]], r["error"], f"{int(r['pos']):,}", r["reason"]]
                       for r in self.errors])
+
+    # The run on AWS (docs/aws.md)
+    AWS_PRICES = {"machine": 0.09576, "disk": 100 * 0.08 / 730, "public address": 0.005}  # USD per hour, us-east-2
+
+    @cached_property
+    def aws_price(self):
+        return sum(self.AWS_PRICES.values())
+
+    @cached_property
+    def aws_hours(self):
+        return {r["run"]: (datetime.fromisoformat(r["machine_stop"]) - datetime.fromisoformat(r["machine_start"]))
+                .total_seconds() / 3600 for r in read(RESULTS / "aws_machine.tsv")}
+
+    def aws_run_table(self):
+        return table(["Run", "Machine on, min", "Estimated cost, USD"],
+                     [[run, f"{hours * 60:.0f}", f"{hours * self.aws_price:.2f}"] for run, hours in self.aws_hours.items()])
+
+    @cached_property
+    def aws_tasks(self):
+        return read(RESULTS / "aws_trace.tsv")
+
+    def aws_step_table(self, steps):
+        rows = {r["process"]: r for r in self.aws_tasks}
+        return table(["Step", "CPUs", "Time", "Peak memory"],
+                     [[name, rows[p]["cpus"], rows[p]["realtime"], rows[p]["peak_rss"]] for p, name in steps.items()])
+
+    def aws_comparison(self, caller):
+        """Records in the local file, in the AWS file, in both but different, in one file only, with another genotype"""
+        lines = [x.split("\t") for x in (RESULTS / f"aws_vs_local.{caller}.tsv").read_text().splitlines()]
+        found = [x for x in lines if x[0] == "chr20"]
+        only = {tuple(x[1:4]) for x in found if x[4] == "record"}
+        return {"local": int(lines[0][1]), "aws": int(lines[0][2]), "only": len(only),
+                "changed": len({tuple(x[1:4]) for x in found} - only),
+                "genotype": sum(x[4] == "FORMAT/GT" for x in found)}
+
+    def aws_comparison_table(self):
+        rows = {WORDS[c]: self.aws_comparison(c) for c in ("gatk", "bcftools")}
+        return table(["Caller", "Records, local", "Records, AWS", "In one file only", "In both, some value differs",
+                      "Of these, other genotype"],
+                     [[c, f"{r['local']:,}", f"{r['aws']:,}", r["only"], r["changed"], r["genotype"]] for c, r in rows.items()])
+
+    def aws_f1_difference(self, caller):
+        """Largest difference in F1 between AWS and the same sample in the experiment"""
+        return max(abs(float(r["f1"]) - self.counts("v5.0q", caller, r["type"], r["set"], "f1"))
+                   for r in read(RESULTS / "aws_metrics.tsv") if r["caller"] == caller)
 
     def render(self, text):
         names = {n: getattr(self, n) for n in dir(self) if not n.startswith("_")}

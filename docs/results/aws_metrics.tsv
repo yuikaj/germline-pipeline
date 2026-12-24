@@ -1,0 +1,9 @@
+Sample	caller	set	type	truth_total	tp_truth	fn	tp_call	fp	precision	recall	f1
+HG002_30x_s1.bcftools.filtered.snp	bcftools	filtered	snp	75944	73960	1984	73963	993	0.986752	0.973875	0.980272
+HG002_30x_s1.bcftools.filtered.indel	bcftools	filtered	indel	18252	13294	4958	13305	2244	0.855682	0.728359	0.786903
+HG002_30x_s1.bcftools.unfiltered.snp	bcftools	unfiltered	snp	75944	74234	1710	74238	1528	0.979833	0.977483	0.978657
+HG002_30x_s1.bcftools.unfiltered.indel	bcftools	unfiltered	indel	18252	13636	4616	13652	2542	0.843028	0.747096	0.792168
+HG002_30x_s1.gatk.filtered.snp	gatk	filtered	snp	75944	73672	2272	73157	408	0.994454	0.970083	0.982117
+HG002_30x_s1.gatk.filtered.indel	gatk	filtered	indel	18252	15239	3013	15693	968	0.941900	0.834922	0.885191
+HG002_30x_s1.gatk.unfiltered.snp	gatk	unfiltered	snp	75944	74745	1199	74232	569	0.992393	0.984212	0.988286
+HG002_30x_s1.gatk.unfiltered.indel	gatk	unfiltered	indel	18252	15252	3000	15712	964	0.942192	0.835634	0.885720

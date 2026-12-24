@@ -23,7 +23,7 @@ class FilesTest(unittest.TestCase):
                 self.assertTrue((ROOT / name).read_text() == text, "run scripts/build_report.py")
 
     def test_links_and_figures(self):
-        for name in ("README.md", "docs/FINDINGS.md"):
+        for name in ("README.md", "docs/FINDINGS.md", "docs/aws.md"):
             for target in re.findall(r"\]\(([^)#\s]+)", (ROOT / name).read_text()):
                 if not target.startswith("http"):
                     self.assertTrue((ROOT / name).parent.joinpath(target).exists(), f"{name}: {target}")

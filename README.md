@@ -109,6 +109,13 @@ nf-test test
 python3 -m unittest discover -s tests
 ```
 
+## On AWS
+
+The pipeline was also deployed on AWS Batch, with Terraform for the infrastructure and no change to any process. Only
+the test data and one 30x chr20 sample ran there, not the experiment. The 30x run took 1.8 hours of one
+small machine, about $0.20 at list prices, and everything was deleted afterwards. [Setup, cost, comparison
+with the local run and problems found](docs/aws.md).
+
 ## Reproduce the experiment
 
 About 260 GB of disk space. All inputs are public; the scripts check them against published checksums where these exist.
@@ -122,8 +129,9 @@ scripts/run_experiment.sh data/exp/main data v4.2.1
 scripts/run_timing.sh data/exp/timing
 ```
 
-Use one CPU type for the whole experiment. On the test data, 1 of 441 bcftools records had a slightly different
-quality score on ARM and x86; its genotype was the same.
+Use one CPU type for the whole experiment. bcftools gives slightly different results on ARM and x86:
+90 of 122,882 records differ in one 30x sample
+([details](docs/aws.md#same-results-as-on-the-workstation)).
 
 [FINDINGS](docs/FINDINGS.md#from-raw-output-to-this-report) lists the remaining steps. The small tables behind every
 figure and number are in [docs/results](docs/results). `scripts/build_report.py` builds this page from
