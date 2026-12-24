@@ -159,9 +159,9 @@ with `--ref-overlap` for both truth sets, and any conclusion that changes is rep
 
 ### 2026-12-23: load on the machine during the timing runs
 
-Added after the timing runs. The machine was not fully idle, as the plan required. macOS background
-services and a few desktop programs kept running. In samples taken once a minute, other programs
-used 0.4 of 10 cores at the median and 1.3 cores or more in one sample out of ten. Two samples
-exceeded 4 cores, both during GATK at 10x. All runs are kept. The three runs of a caller on the
+Added after the timing runs. The plan required an idle machine, but macOS background services and a
+few desktop programs kept running. The four busiest other programs were recorded once a minute.
+Together they used 0.4 of 10 cores at the median and 1.3 cores or more in one sample out of ten.
+Smaller programs are not counted. Two samples exceeded 4 cores, both during GATK at 10x. All runs are kept. The three runs of a caller on the
 same reads differ by at most 9% (GATK at 10x), and by 5% or less at the other depths. Alignment was
 timed once per depth, so its variation is not known.
