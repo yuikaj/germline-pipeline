@@ -37,7 +37,7 @@ nextflow_process {
             }
             then {
                 assert process.failed
-                assert process.stdout.toString().contains(message)
+                assert Messages.of(process).contains(message)
             }
         }
     }

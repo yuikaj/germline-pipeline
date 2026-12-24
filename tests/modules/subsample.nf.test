@@ -47,7 +47,7 @@ nextflow_process {
         }
         then {
             assert process.failed
-            assert process.stdout.toString().contains('already subsampled with seed 1')
+            assert Messages.of(process).contains('already subsampled with seed 1')
         }
     }
 }

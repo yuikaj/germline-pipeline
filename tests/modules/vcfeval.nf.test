@@ -31,7 +31,7 @@ nextflow_process {
         }
         then {
             assert process.failed
-            assert process.stdout.toString().contains("expected sample HG002, found 'OTHER'")
+            assert Messages.of(process).contains("expected sample HG002, found 'OTHER'")
         }
     }
 }

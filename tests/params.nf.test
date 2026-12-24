@@ -36,7 +36,7 @@ nextflow_pipeline {
             }
             then {
                 assert workflow.failed
-                assert workflow.stdout.toString().contains(message) || workflow.stderr.toString().contains(message)
+                assert Messages.of(workflow).contains(message)
                 assert workflow.trace.tasks().size() == 0
             }
         }
