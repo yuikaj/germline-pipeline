@@ -90,7 +90,8 @@ Needs Docker and [environment.yml](environment.yml) (Java, Nextflow, nf-test).
 nextflow run . -profile test
 ```
 
-This takes a few minutes and writes `results/test/metrics_mqc.tsv` and a MultiQC report. For your own data:
+The first run downloads the container images; after that it takes less than a minute. It writes
+`results/test/metrics_mqc.tsv` and a MultiQC report. For your own data:
 
 ```bash
 nextflow run . -profile local --input samples.csv --fasta GRCh38.fa --region chr20 \
