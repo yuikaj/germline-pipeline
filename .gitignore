@@ -5,3 +5,11 @@ work/
 .nextflow*
 .nf-test*
 .DS_Store
+
+# Terraform state and settings hold account details
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+infra/params.json
