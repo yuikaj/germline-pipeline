@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 720" width="860" height="720" role="img" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Precision and recall when calls are ranked by quality (QUAL)</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">Precision and recall when calls are ranked by quality (QUAL)</text>
+<text x="16.0" y="46.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Unfiltered calls of one read sample (seed 1), GIAB v5.0q truth set. Recall starts at 0.5, precision at 0.8</text>
+<rect x="16" y="62" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="34.0" y="72.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">GATK</text>
+<rect x="80.4" y="62" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="98.4" y="72.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">bcftools</text>
+<text x="70.0" y="104.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">SNPs, 10x</text>
+<polyline points="70.0,336.0 420.0,336.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62.0" y="340.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.80</text>
+<polyline points="70.0,281.0 420.0,281.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62.0" y="285.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.85</text>
+<polyline points="70.0,226.0 420.0,226.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62.0" y="230.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.90</text>
+<polyline points="70.0,171.0 420.0,171.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62.0" y="175.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.95</text>
+<polyline points="70.0,116.0 420.0,116.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62.0" y="120.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">1.00</text>
+<text x="70.0" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.5</text>
+<text x="140.0" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.6</text>
+<text x="210.0" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.7</text>
+<text x="280.0" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.8</text>
+<text x="350.0" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.9</text>
+<text x="420.0" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1</text>
+<text x="22.0" y="226.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400" transform="rotate(-90 22.0 226.0)">Precision</text>
+<polyline points="71.2,127.5 74.0,127.5 76.9,127.5 80.0,127.5 82.9,127.5 86.0,127.5 89.2,127.7 92.1,127.7 94.9,127.7 97.6,127.8 100.4,127.8 103.2,127.8 106.0,127.9 108.7,128.0 111.6,128.0 114.4,128.0 117.2,128.0 120.0,128.0 122.7,128.1 125.4,128.3 128.2,128.3 131.0,128.4 134.1,128.4 137.0,128.4 139.8,128.4 142.6,128.4 145.4,128.4 148.1,128.5 150.9,128.5 153.7,128.5 156.5,128.6 159.2,128.5 162.0,128.6 164.7,128.5 167.4,128.6 170.2,128.6 173.0,128.8 175.6,129.0 178.4,129.1 181.2,129.2 184.0,129.2 186.8,129.3 189.6,129.3 192.4,129.5 195.1,129.4 197.9,129.4 200.6,129.5 203.4,129.5 206.2,129.6 208.9,129.7 211.7,129.7 214.5,129.7 217.2,129.9 220.0,129.9 222.7,130.0 225.5,130.0 228.3,130.0 231.1,130.0 233.9,130.1 236.7,130.1 239.5,130.1 242.3,130.1 245.1,130.1 247.7,130.3 250.5,130.3 253.3,130.2 256.0,130.3 258.8,130.4 261.6,130.4 264.5,130.4 267.3,130.4 270.1,130.4 272.9,130.4 275.7,130.5 278.5,130.5 281.3,130.6 284.1,130.6 286.9,130.7 289.7,130.7 292.4,130.8 295.1,131.0 297.9,131.1 300.6,131.2 303.4,131.2 306.0,131.4 308.8,131.6 311.4,131.9 314.1,132.1 316.8,132.3 319.5,132.5 322.3,132.6 325.0,132.8 327.7,133.0 330.3,133.3 333.0,133.5 335.6,133.8 338.3,134.0 341.0,134.1 343.7,134.4 346.3,134.8 348.7,135.5 351.2,136.0 353.7,136.5 355.8,137.6 358.1,138.4 359.7,140.4 361.7,141.6 363.1,143.8 363.2,143.8" fill="none" stroke="#f47230" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="363.2" cy="143.8" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<polyline points="70.8,124.0 74.7,124.1 78.3,124.4 81.1,124.6 84.1,124.8 87.2,124.8 90.6,125.0 93.7,125.1 97.0,125.2 100.9,125.2 104.4,125.2 108.4,125.3 113.0,125.3 117.1,125.2 121.6,125.2 126.1,125.1 130.8,125.1 133.8,125.3 138.0,125.5 142.4,125.5 146.2,125.3 150.0,125.3 153.8,125.6 157.4,125.9 160.5,125.9 163.3,126.1 166.1,126.2 169.1,126.3 173.0,126.4 176.3,126.6 180.2,126.7 184.9,126.7 190.0,126.7 192.8,126.8 197.6,126.8 200.6,126.7 205.7,126.7 208.7,126.7 213.9,126.7 218.8,126.6 223.4,126.4 227.6,126.4 230.2,126.8 234.1,126.8 237.3,126.9 240.7,127.1 243.3,127.3 246.2,127.5 249.1,127.7 251.7,127.9 254.8,128.0 258.8,128.1 262.1,128.2 264.9,128.3 268.9,128.3 273.8,128.3 279.0,128.3 281.8,128.2 287.0,128.2 292.0,128.2 296.7,128.1 300.9,128.1 304.5,128.1 307.6,128.1 310.9,128.2 314.0,128.6 316.7,129.1 319.6,129.2 323.0,129.4 325.9,129.6 328.8,129.7 332.2,129.7 336.3,129.9 339.7,129.9 343.5,130.0 347.4,130.1 350.7,130.0 353.4,130.2 356.9,130.4 360.3,130.5 363.0,131.0 364.1,131.6" fill="none" stroke="#257de0" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="364.1" cy="131.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="480.0" y="104.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Indels, 10x</text>
+<polyline points="480.0,336.0 830.0,336.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.0" y="340.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.80</text>
+<polyline points="480.0,281.0 830.0,281.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.0" y="285.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.85</text>
+<polyline points="480.0,226.0 830.0,226.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.0" y="230.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.90</text>
+<polyline points="480.0,171.0 830.0,171.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.0" y="175.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.95</text>
+<polyline points="480.0,116.0 830.0,116.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.0" y="120.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">1.00</text>
+<text x="480.0" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.5</text>
+<text x="550.0" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.6</text>
+<text x="620.0" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.7</text>
+<text x="690.0" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.8</text>
+<text x="760.0" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.9</text>
+<text x="830.0" y="354.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1</text>
+<polyline points="482.0,248.6 484.3,249.3 486.9,249.7 489.7,249.5 492.2,250.0 494.8,250.3 497.1,251.1 499.6,251.5 501.8,252.5 504.1,253.3 506.7,253.6 509.4,253.5 512.1,253.8 514.9,253.8 517.5,254.2 519.9,254.7 522.7,254.8 525.2,255.3 527.5,256.2 530.0,256.7 532.6,257.0 534.7,258.1 537.2,258.7 539.1,260.0 541.4,260.9 543.7,261.8 546.2,262.2 548.7,262.7 551.0,263.6 553.0,264.9 555.1,266.0 557.1,267.4 559.0,268.7 561.1,269.9 563.0,271.2 565.3,272.0 567.4,273.1 569.6,274.1 571.9,274.9 574.1,275.8 576.2,277.0 578.6,277.6 579.5,277.8" fill="none" stroke="#f47230" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="579.5" cy="277.8" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<polyline points="481.2,205.8 483.4,207.1 486.1,206.5 488.7,206.2 492.1,206.5 494.5,207.3 497.2,207.5 500.2,208.0 503.0,208.0 505.8,208.2 508.3,213.6 510.7,214.7 513.1,215.4 515.7,216.1 518.6,216.1 521.0,217.0 523.6,217.9 526.8,218.6 529.1,219.5 532.0,219.5 536.8,219.6 539.3,220.5 542.3,221.2 545.3,222.0 548.0,222.3 551.6,222.6 554.4,223.5 556.9,224.2 559.9,224.8 562.2,225.6 565.7,226.0 568.1,227.1 570.4,230.1 573.4,230.8 575.8,231.8 575.9,232.3" fill="none" stroke="#257de0" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="575.9" cy="232.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="70.0" y="404.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">SNPs, 30x</text>
+<polyline points="70.0,636.0 420.0,636.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62.0" y="640.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.80</text>
+<polyline points="70.0,581.0 420.0,581.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62.0" y="585.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.85</text>
+<polyline points="70.0,526.0 420.0,526.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62.0" y="530.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.90</text>
+<polyline points="70.0,471.0 420.0,471.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62.0" y="475.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.95</text>
+<polyline points="70.0,416.0 420.0,416.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62.0" y="420.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">1.00</text>
+<text x="70.0" y="654.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.5</text>
+<text x="140.0" y="654.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.6</text>
+<text x="210.0" y="654.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.7</text>
+<text x="280.0" y="654.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.8</text>
+<text x="350.0" y="654.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.9</text>
+<text x="420.0" y="654.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1</text>
+<text x="245.0" y="674.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">Recall</text>
+<text x="22.0" y="526.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400" transform="rotate(-90 22.0 526.0)">Precision</text>
+<polyline points="71.1,418.1 74.1,418.1 77.1,418.1 80.3,418.1 83.3,418.1 86.3,418.0 89.2,418.0 92.3,418.0 95.2,418.0 98.1,418.0 101.1,418.0 104.0,418.0 106.8,418.0 109.7,418.0 112.6,418.0 115.5,418.0 118.4,418.0 121.2,418.0 124.0,418.0 126.9,418.0 129.8,418.0 132.6,418.0 135.4,418.0 138.2,418.0 141.0,418.0 143.8,418.0 146.6,418.0 149.5,418.0 152.3,418.0 155.1,418.0 157.8,418.1 160.6,418.2 163.2,418.5 166.0,418.5 168.8,418.5 171.6,418.5 174.4,418.5 177.2,418.6 180.0,418.6 182.8,418.6 185.6,418.6 188.4,418.6 191.2,418.6 194.0,418.6 196.8,418.6 199.6,418.7 202.4,418.7 205.1,418.9 207.9,418.9 210.7,418.9 213.4,419.0 216.2,418.9 219.0,418.9 221.8,419.0 224.5,418.9 227.2,419.0 230.0,419.0 232.8,419.0 235.6,419.0 238.4,419.1 241.2,419.1 244.0,419.1 246.7,419.2 249.5,419.2 252.3,419.2 255.2,419.2 258.0,419.2 260.8,419.2 263.6,419.2 266.4,419.2 269.2,419.2 272.0,419.2 274.8,419.2 277.6,419.2 280.4,419.3 283.1,419.3 285.9,419.3 288.8,419.3 291.5,419.4 294.3,419.4 297.1,419.4 299.8,419.5 302.5,419.6 305.3,419.6 308.2,419.6 311.0,419.7 313.8,419.7 316.7,419.7 319.5,419.8 322.3,419.8 325.2,419.8 327.9,420.0 330.7,420.0 333.5,420.0 336.3,420.0 339.0,420.1 341.7,420.2 344.5,420.3 347.2,420.4 349.9,420.5 352.7,420.6 355.5,420.7 358.3,420.8 360.9,421.1 363.6,421.2 366.4,421.3 369.1,421.4 371.7,421.7 374.5,421.8 377.2,422.0 379.9,422.3 382.6,422.5 385.3,422.6 387.9,423.0 390.5,423.4 392.8,424.0 395.2,424.7 397.5,425.6 399.6,426.7 401.5,428.1 403.0,430.1 404.1,432.8 405.1,435.7 405.7,438.2" fill="none" stroke="#f47230" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="405.7" cy="438.2" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<polyline points="73.0,416.8 76.5,416.8 79.8,416.8 83.2,416.8 86.3,416.8 89.1,416.8 92.6,416.8 96.0,416.8 98.8,416.8 102.4,416.8 105.2,416.8 108.5,416.8 111.4,416.8 114.2,416.8 117.0,416.8 119.8,416.8 123.0,416.8 126.1,416.9 129.0,416.9 132.0,416.9 135.6,416.9 138.7,416.9 141.5,416.9 144.3,416.9 147.9,416.9 151.0,416.9 154.1,416.9 157.1,416.9 160.4,416.9 163.2,416.9 166.2,416.9 169.9,416.9 173.0,416.9 176.0,416.9 179.8,416.9 183.0,417.0 186.1,417.0 189.3,417.0 192.1,417.0 195.2,417.0 198.0,417.0 201.2,417.0 204.4,417.0 207.3,417.0 210.5,417.0 213.8,417.0 216.7,417.0 219.7,417.0 222.8,417.0 225.9,417.0 229.0,417.0 231.8,417.0 234.7,417.0 238.0,417.0 241.1,417.0 244.1,417.0 247.2,417.0 250.2,417.0 253.3,417.0 256.5,417.1 259.4,417.1 262.5,417.1 265.4,417.1 268.3,417.1 271.6,417.1 274.4,417.1 278.1,417.1 280.9,417.1 283.7,417.1 286.6,417.1 289.4,417.1 292.7,417.1 296.3,417.1 299.7,417.2 303.0,417.2 306.4,417.2 309.7,417.2 313.0,417.2 315.9,417.2 319.1,417.2 322.7,417.2 325.5,417.2 328.4,417.2 331.5,417.2 334.9,417.2 338.1,417.3 341.6,417.3 344.9,417.3 348.3,417.3 351.4,417.4 354.5,417.4 357.8,417.4 360.6,417.4 363.8,417.5 367.0,417.6 370.0,417.6 373.2,417.6 376.0,417.6 378.7,417.8 381.5,417.8 384.3,417.8 387.2,418.0 390.0,418.1 392.7,418.2 395.4,418.3 398.3,418.4 401.0,418.6 403.6,418.9 406.1,419.4 408.3,420.5 409.9,422.6 410.2,423.3" fill="none" stroke="#257de0" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="410.2" cy="423.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="480.0" y="404.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Indels, 30x</text>
+<polyline points="480.0,636.0 830.0,636.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.0" y="640.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.80</text>
+<polyline points="480.0,581.0 830.0,581.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.0" y="585.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.85</text>
+<polyline points="480.0,526.0 830.0,526.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.0" y="530.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.90</text>
+<polyline points="480.0,471.0 830.0,471.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.0" y="475.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.95</text>
+<polyline points="480.0,416.0 830.0,416.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.0" y="420.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">1.00</text>
+<text x="480.0" y="654.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.5</text>
+<text x="550.0" y="654.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.6</text>
+<text x="620.0" y="654.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.7</text>
+<text x="690.0" y="654.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.8</text>
+<text x="760.0" y="654.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.9</text>
+<text x="830.0" y="654.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1</text>
+<text x="655.0" y="674.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">Recall</text>
+<polyline points="481.5,523.7 484.3,523.6 486.8,524.1 489.5,524.4 492.1,524.7 494.5,525.3 497.2,525.6 499.7,526.1 502.0,526.8 504.6,527.2 507.2,527.5 510.0,527.5 512.5,528.0 514.7,528.9 517.3,529.2 519.7,529.9 522.1,530.5 524.5,531.2 527.2,531.1 529.2,532.3 531.9,532.5 534.7,532.4 537.1,532.9 539.7,533.3 542.2,533.9 544.3,534.9 547.0,535.1 549.4,535.8 552.0,536.1 554.1,537.1 556.5,537.8 558.8,538.5 561.1,539.5 563.4,540.3 565.8,540.9 568.3,541.5 570.5,542.4 572.8,543.3 574.8,544.5 577.3,544.9 579.3,546.2 581.3,547.5 583.7,548.1 586.3,548.4 588.3,549.8 590.7,550.3 593.0,551.1 595.7,551.3 597.8,552.4 600.3,553.0 602.4,553.9 604.3,555.4 606.3,556.7 608.2,558.0 610.3,559.1 612.4,560.3 614.2,561.9 616.4,562.9 618.7,563.7 620.6,565.2 622.5,566.6 624.4,567.9 626.4,569.3 627.7,571.6 629.5,573.2 631.8,574.1 633.6,575.6 635.7,576.7 637.9,577.7 639.7,579.2 641.6,580.8 643.3,582.5 644.6,585.0 646.3,586.6 648.1,588.3 648.8,588.7" fill="none" stroke="#f47230" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="648.8" cy="588.7" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<polyline points="480.2,446.7 482.9,447.0 485.9,447.1 488.6,447.3 491.2,448.0 493.9,448.6 496.7,449.0 499.2,449.5 502.3,449.7 505.1,450.3 508.6,450.3 511.4,450.4 513.9,451.0 516.5,451.3 519.3,451.3 522.1,451.4 524.9,451.6 528.0,451.4 530.6,451.6 533.2,452.2 536.3,452.2 539.5,452.2 542.2,452.7 545.1,452.7 548.0,452.7 550.7,453.3 553.4,454.2 556.4,454.3 559.6,454.7 562.5,454.7 565.1,455.0 567.9,455.0 570.4,455.5 573.9,455.7 576.4,456.3 579.0,456.7 581.7,457.0 584.5,457.1 587.2,457.4 590.2,457.5 593.1,457.4 596.1,457.4 599.5,457.7 602.2,457.8 605.0,458.2 607.5,459.0 610.2,459.6 613.1,459.6 616.1,460.0 618.9,460.1 621.5,460.3 624.3,460.5 627.1,460.8 629.9,460.7 632.7,461.3 635.5,461.6 637.9,462.4 641.0,463.2 643.6,464.0 646.6,464.2 650.0,464.3 652.6,464.6 655.6,464.9 658.5,465.3 661.5,465.6 664.0,466.7 667.1,467.0 669.8,467.5 672.3,467.9 674.5,468.8 676.9,469.6 679.1,470.4 681.4,471.3 684.0,471.7 686.4,472.4 688.3,473.9 690.4,475.0 693.1,475.8 695.5,476.9 698.0,477.7 700.8,478.6 703.0,479.5 705.3,480.7 707.7,481.6 709.9,483.1 711.0,484.1" fill="none" stroke="#257de0" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="711.0" cy="484.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</svg>

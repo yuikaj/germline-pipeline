@@ -22,7 +22,7 @@ def task(number, start, complete, realtime, **changes):
 
 
 class SummarizeTimingTest(unittest.TestCase):
-    def run_script(self, tasks, load=""):
+    def run_script(self, tasks, load="time\tcpu_percent\n"):
         with tempfile.TemporaryDirectory() as tmp:
             with open(f"{tmp}/trace.tsv", "w", newline="") as handle:
                 writer = csv.DictWriter(handle, COLUMNS, delimiter="\t")
@@ -47,7 +47,7 @@ class SummarizeTimingTest(unittest.TestCase):
     def test_table(self):
         tasks = [task(1, "10:00:00", "10:01:10", "1m"), task(2, "10:02:00", "10:04:10", "2m"),
                  task(3, "10:05:00", "10:09:10", "4m", peak_rss="1 GB")]
-        load = "2026-01-01 10:00:30\t100\ta\n2026-01-01 10:00:30\t50\tb\n2026-01-01 10:01:30\t900\tbetween tasks\n"
+        load = "time\tcpu_percent\n2026-01-01 10:00:30\t150\n2026-01-01 10:01:30\t900\n"  # the second is between tasks
         row, = self.run_script(tasks, load)
         self.assertEqual(row, {"step": "BCFTOOLS_CALL", "depth": "5", "runs": "3", "cpus": "1",
                                "minutes_median": "2.00", "minutes_min": "1.00", "minutes_max": "4.00",

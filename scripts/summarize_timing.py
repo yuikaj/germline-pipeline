@@ -2,8 +2,8 @@
 """Summarize the Nextflow trace written by run_timing.sh.
 
 Usage: scripts/summarize_timing.py trace.tsv OUT.tsv [OTHER_LOAD.tsv]
-  OTHER_LOAD.tsv  optional, no header: time, CPU percent and name of other programs, sampled
-                  during the run (100 percent is one core)
+  OTHER_LOAD.tsv  optional, with the columns time and cpu_percent: CPU use of other programs,
+                  sampled during the run (100 percent is one core)
 
 Writes one row per step and depth: median, minimum and maximum run time in minutes, median CPU
 time in minutes (run time x average CPU use) and the highest peak memory in GB. The last column
@@ -50,11 +50,8 @@ def check(tasks):
 
 
 def read_load(path):
-    load = defaultdict(float)
     with open(path) as handle:
-        for time, percent, _name in csv.reader(handle, delimiter="\t"):
-            load[moment(time)] += float(percent) / 100
-    return load
+        return {moment(r["time"]): float(r["cpu_percent"]) / 100 for r in csv.DictReader(handle, delimiter="\t")}
 
 
 def main():

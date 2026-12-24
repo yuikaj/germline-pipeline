@@ -39,7 +39,8 @@ jobs:
       - name: Lint the workflow
         run: nextflow lint .
 
-      - name: Test the summary script
+      # Also fails if the report or a figure does not match docs/results
+      - name: Test the scripts and the report
         run: python3 -m unittest discover -s tests
 
       # Compares calls and metrics with tests/expected and checks every error message

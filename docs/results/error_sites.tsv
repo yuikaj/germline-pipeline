@@ -1,0 +1,41 @@
+caller	error	chrom	pos	ref	alt	genotype	status	reason
+gatk	FN	chr20	4188102	ATTG	A	1|0	FN	3 bp deletion before a run of T; 4 of 30 reads support it
+gatk	FN	chr20	8835571	T	G	0|1	FN	Called correctly, removed by the filter SOR > 3
+gatk	FN	chr20	10946823	T	TTTCCTTCC	1|0	FN	Insertion in a TTCC repeat; too few reads span it
+gatk	FN	chr20	18579211	GTTTTTT	G,GTT	1|2	FN_CA	Run of T; one of two alleles found
+gatk	FN	chr20	23591161	T	C	1|1	FN	Called correctly, removed by the filter MQ < 40; low mappability
+gatk	FN	chr20	39373332	T	G	0|1	FN	Called correctly, removed by the filter SOR > 3
+gatk	FN	chr20	47893709	T	C	0|1	FN	Called correctly, removed by the filter SOR > 3
+gatk	FN	chr20	49610615	A	C	1|0	FN	Cluster of variants at the end of a run of A; depth is 6
+gatk	FN	chr20	51264249	T	A,*	2|1	FN	TG repeat; site found, allele wrong
+gatk	FN	chr20	57896338	G	T	1|0	FN	Called correctly, removed by the filter SOR > 3
+gatk	FP	chr20	4798820	C	T	0/1	FP	Reads misaligned at a real 40 bp insertion just outside the benchmark region
+gatk	FP	chr20	10518451	CTTCCTTCCTTCCTTTCCTTTCTTTTCCT	C	1/1	FP_CA	CTTT repeat; allele incomplete
+gatk	FP	chr20	12344782	C	T	0/1	FP_CA	Low mappability; homozygous site called heterozygous
+gatk	FP	chr20	25405084	A	AT	1/1	FP_CA	Run of T; one of two insertion lengths reported
+gatk	FP	chr20	39617467	GTA	G	0/1	FP	TA repeat; 14 bp deletion reported as a short deletion and SNPs
+gatk	FP	chr20	47458162	A	AAAAGAAAG	1/1	FP	AAAG repeat; allele wrong
+gatk	FP	chr20	49163419	CTTTTTTTT	C	0/1	FP_CA	Run of T; second allele missed
+gatk	FP	chr20	50009484	T	C	0/1	FP	C-rich sequence; 3 of 10 reads produce a cluster of false SNPs
+gatk	FP	chr20	55258585	C	CA	0/1	FP_CA	Run of A; homozygous site called heterozygous (GQ 2)
+gatk	FP	chr20	62943836	CT	C	0/1	FP_CA	Run of T; one of two alleles reported
+bcftools	FN	chr20	3307967	T	TA	1|0	FN	Run of A; 5 of 18 reads support the insertion, not called
+bcftools	FN	chr20	5871754	G	A,*	1|2	FN_CA	GGGGAA repeat; depth is 5
+bcftools	FN	chr20	6537043	C	CTT	1|1	FN	Run of T; insertion not called
+bcftools	FN	chr20	17277672	G	A	1|0	FN	Low mappability; 1 of 11 reads supports it
+bcftools	FN	chr20	36763885	C	CAA,CAAA	2|1	FN_CA	Run of A; one of two alleles reported
+bcftools	FN	chr20	39670861	A	T,ATATAT	2|1	FN_CA	Overlapping insertion and SNP; genotype wrong
+bcftools	FN	chr20	46178586	C	CT	1|1	FN	Site found with the wrong genotype, then removed by the filter QUAL < 20
+bcftools	FN	chr20	58275586	A	T	1|0	FN	Substitution in a run of A, not called
+bcftools	FN	chr20	58443398	G	GT	0|1	FN	Run of T; insertion not called
+bcftools	FN	chr20	61826962	AGTGTGTGTGTGTGT	A,AGTGTGTGT	1|2	FN_CA	GT repeat; deletion length correct, genotype of the neighboring SNP wrong
+bcftools	FP	chr20	4085901	T	TG	1/1	FP_CA	Repeat; heterozygous site called homozygous
+bcftools	FP	chr20	8417052	CACATA	CA	0/1	FP	AC/AT repeat; 2 supporting reads
+bcftools	FP	chr20	10061053	ATGTGTGTGTGTGTGTGTGTGTGTGTG	ATGTGTGTGTGTGTGTGTGTGTGTGTGTG	1/1	FP_CA	TG repeat; heterozygous site called homozygous
+bcftools	FP	chr20	19346243	GGTGT	GGTGTGT	0/1	FP	TA/GT repeat; positions of two neighboring insertions wrong
+bcftools	FP	chr20	41385988	C	T	1/1	FP_CA	SNP overlapping a deletion; heterozygous site called homozygous
+bcftools	FP	chr20	43378096	TCACACACACACACACACACACACACACACACACACACACACACACA	TCACACACACACACACACACACACACACACACACACACACACACA	0/1	FP_CA	CA repeat; homozygous site called heterozygous
+bcftools	FP	chr20	44297003	G	GTCTCGGAGACTCCATTCCCAT	1/1	FP_CA	Two 21 bp insertions that differ by one base, called as one
+bcftools	FP	chr20	49914030	GAAAAAAAAAAAAAAAAAAA	GAAAAAAAAAAAAAAAA,GAAAAAAAAAAAAAAAAA	1/2	FP_CA	Run of A; deletion length off by one
+bcftools	FP	chr20	62719475	C	T	0/1	FP	37 bp insertion reported as a SNP
+bcftools	FP	chr20	62994724	A	C	0/1	FP	Systematic sequencing error; at 300x all supporting reads are on the reverse strand

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" role="img" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Accuracy falls faster for indels than for SNPs as depth decreases</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">Accuracy falls faster for indels than for SNPs as depth decreases</text>
+<text x="16.0" y="46.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Mean F1 of five random read samples per depth, GIAB v5.0q truth set, chr20. The two GATK lines coincide for indels</text>
+<polyline points="16.0,68.0 44.0,68.0" fill="none" stroke="#257de0" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="30.0" cy="68.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="50.0" y="72.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">GATK, filtered</text>
+<polyline points="162.4,68.0 190.4,68.0" fill="none" stroke="#257de0" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<circle cx="176.4" cy="68.0" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<text x="196.4" y="72.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">GATK, unfiltered</text>
+<polyline points="322.0,68.0 350.0,68.0" fill="none" stroke="#f47230" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="336.0" cy="68.0" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="356.0" y="72.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">bcftools, filtered</text>
+<polyline points="494.8,68.0 522.8,68.0" fill="none" stroke="#f47230" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<circle cx="508.8" cy="68.0" r="4" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<text x="528.8" y="72.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">bcftools, unfiltered</text>
+<text x="70.0" y="104.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">SNPs</text>
+<polyline points="70.0,386.0 420.0,386.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62.0" y="390.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.5</text>
+<polyline points="70.0,332.0 420.0,332.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62.0" y="336.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.6</text>
+<polyline points="70.0,278.0 420.0,278.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62.0" y="282.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.7</text>
+<polyline points="70.0,224.0 420.0,224.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62.0" y="228.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.8</text>
+<polyline points="70.0,170.0 420.0,170.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62.0" y="174.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.9</text>
+<polyline points="70.0,116.0 420.0,116.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62.0" y="120.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">1.0</text>
+<text x="103.7" y="404.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">5</text>
+<text x="137.3" y="404.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<text x="171.0" y="404.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">15</text>
+<text x="204.6" y="404.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<text x="271.9" y="404.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">30</text>
+<text x="406.5" y="404.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">50</text>
+<text x="245.0" y="424.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">Depth (x)</text>
+<text x="22.0" y="251.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400" transform="rotate(-90 22.0 251.0)">F1</text>
+<polyline points="103.7,218.8 137.3,146.0 171.0,132.5 204.6,129.0 271.9,127.6 406.5,127.1" fill="none" stroke="#f47230" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<circle cx="103.7" cy="218.8" r="4" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<circle cx="137.3" cy="146.0" r="4" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<circle cx="171.0" cy="132.5" r="4" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<circle cx="204.6" cy="129.0" r="4" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<circle cx="271.9" cy="127.6" r="4" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<circle cx="406.5" cy="127.1" r="4" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<polyline points="103.7,247.9 137.3,158.0 171.0,136.0 204.6,129.6 271.9,126.6 406.5,125.8" fill="none" stroke="#f47230" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="103.7" cy="247.9" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="137.3" cy="158.0" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="171.0" cy="136.0" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="204.6" cy="129.6" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="271.9" cy="126.6" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="406.5" cy="125.8" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<polyline points="103.7,226.3 137.3,143.2 171.0,127.7 204.6,124.1 271.9,122.3 406.5,122.0" fill="none" stroke="#257de0" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<circle cx="103.7" cy="226.3" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="137.3" cy="143.2" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="171.0" cy="127.7" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="204.6" cy="124.1" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="271.9" cy="122.3" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="406.5" cy="122.0" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<polyline points="103.7,235.2 137.3,151.7 171.0,134.3 204.6,129.1 271.9,125.4 406.5,123.6" fill="none" stroke="#257de0" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="103.7" cy="235.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="137.3" cy="151.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="171.0" cy="134.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="204.6" cy="129.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="271.9" cy="125.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="406.5" cy="123.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="480.0" y="104.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Indels</text>
+<polyline points="480.0,386.0 830.0,386.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.0" y="390.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.5</text>
+<polyline points="480.0,332.0 830.0,332.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.0" y="336.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.6</text>
+<polyline points="480.0,278.0 830.0,278.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.0" y="282.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.7</text>
+<polyline points="480.0,224.0 830.0,224.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.0" y="228.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.8</text>
+<polyline points="480.0,170.0 830.0,170.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.0" y="174.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.9</text>
+<polyline points="480.0,116.0 830.0,116.0" fill="none" stroke="#e4e4e4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.0" y="120.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">1.0</text>
+<text x="513.7" y="404.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">5</text>
+<text x="547.3" y="404.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<text x="581.0" y="404.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">15</text>
+<text x="614.6" y="404.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<text x="681.9" y="404.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">30</text>
+<text x="816.5" y="404.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">50</text>
+<text x="655.0" y="424.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">Depth (x)</text>
+<polyline points="513.7,339.6 547.3,257.9 581.0,235.4 614.6,228.6 681.9,226.4 816.5,221.0" fill="none" stroke="#f47230" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<circle cx="513.7" cy="339.6" r="4" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<circle cx="547.3" cy="257.9" r="4" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<circle cx="581.0" cy="235.4" r="4" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<circle cx="614.6" cy="228.6" r="4" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<circle cx="681.9" cy="226.4" r="4" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<circle cx="816.5" cy="221.0" r="4" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<polyline points="513.7,368.3 547.3,271.7 581.0,242.9 614.6,233.7 681.9,229.6 816.5,223.1" fill="none" stroke="#f47230" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="513.7" cy="368.3" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="547.3" cy="271.7" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="581.0" cy="242.9" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="614.6" cy="233.7" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="681.9" cy="229.6" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="816.5" cy="223.1" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<polyline points="513.7,348.6 547.3,251.3 581.0,214.1 614.6,195.8 681.9,178.2 816.5,163.9" fill="none" stroke="#257de0" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<circle cx="513.7" cy="348.6" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="547.3" cy="251.3" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="581.0" cy="214.1" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="614.6" cy="195.8" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="681.9" cy="178.2" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="816.5" cy="163.9" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<polyline points="513.7,348.7 547.3,251.4 581.0,214.2 614.6,195.8 681.9,178.3 816.5,164.0" fill="none" stroke="#257de0" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="513.7" cy="348.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="547.3" cy="251.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="581.0" cy="214.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="614.6" cy="195.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="681.9" cy="178.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="816.5" cy="164.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</svg>
